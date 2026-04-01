@@ -1,0 +1,31 @@
+---
+- name: Configurar servidor web con Nginx
+  hosts: servidores_web
+  become: yes # Ejecutar tareas como superusuario (root)
+  tasks:
+    - name: Actualizar la cache de paquetes (apt update)
+      apt:
+        update_cache: yes
+
+    - name: Instalar Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Asegurar que el servicio Nginx este iniciado y habilitado
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Crear archivo HTML personalizado
+      copy:
+        dest: /var/www/html/index.html
+        content: |
+          <html>
+            <head><title>Laboratorio IaC</title></head>
+            <body style="font-family: Arial, sans-serif; text-align: center; margin-top: 50px;">
+              <h1>Servidor desplegado automáticamente con Ansible + Terraform</h1>
+              <p>¡Configuración de red y sistema operativo exitosa!</p>
+            </body>
+          </html>
